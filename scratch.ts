@@ -4,7 +4,9 @@ import { payloadSchema } from "./shared/schema";
 const validResult = payloadSchema.safeParse({
   generatedAt: "2026-11-29T23:55:00Z",
   time: new Date().toISOString(),
-  scope: "mexico"
+  scope: "mexico",
+  latitude: 19.4,
+  longitude: -99.1
 });
 
 if (validResult.success) {
@@ -28,8 +30,23 @@ const invalidScope = payloadSchema.safeParse({
   generatedAt: "2026-11-29T23:55:00Z",
   time: new Date().toISOString(),
   scope: "Mexico",
+  latitude: 19.4,
+  longitude: -99.1
 });
 
 if (!invalidScope.success) {
   console.log("ERROR WITH SCOPE: ", invalidScope.error.issues);
+}
+
+// Case: Wrong latitude
+const invalidResultLatitude = payloadSchema.safeParse({
+  generatedAt: "2026-11-29T23:55:00Z",
+  time: new Date().toISOString(),
+  scope: "mexico",
+  latitude: 250,
+  longitude: -99.1
+});
+
+if (!invalidResultLatitude.success) {
+  console.log("ERROR WITH LATITUDE: ", invalidResultLatitude.error.issues);
 }
